@@ -1,0 +1,20 @@
+{
+  "name": "vault-api",
+  "version": "3.1.0",
+  "description": "Autodesk Vault API facts for code that calls the Vault web services: search, paging, versions, errors, and extensions.",
+  "author": { "name": "tylerwarner33", "url": "https://github.com/tylerwarner33" },
+  "homepage": "https://github.com/tylerwarner33/autodesk-agent-skills",
+  "repository": "https://github.com/tylerwarner33/autodesk-agent-skills",
+  "license": "MIT",
+  "keywords": ["autodesk", "vault", "pdm", "api", "skills"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Vault API",
+    "shortDescription": "Vault API facts for code",
+    "longDescription": "Facts about the Autodesk Vault API that make code give a wrong answer with no error: whole-word search, paging, master ids and version ids, old file versions, error numbers, and extensions of the Vault Client.",
+    "developerName": "tylerwarner33",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "defaultPrompt": ["Why does my Vault search find no files for a part of a part number?"]
+  }
+}

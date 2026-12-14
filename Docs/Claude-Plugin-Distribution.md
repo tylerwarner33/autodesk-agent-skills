@@ -8,6 +8,7 @@ This repository is a Claude plugin marketplace (`tylerwarner-autodesk`) with one
 | `inventor-api` | `inventor-api-traps`, `inventor-modeling`, `inventor-drawings` |
 | `inventor-ilogic` | `inventor-ilogic` |
 | `inventor-data` | `inventor-projects-and-files` |
+| `vault-api` | `vault-api-traps` |
 
 Claude installs each plugin from the GitHub repo `tylerwarner33/autodesk-agent-skills`. A user installs only the plugins that they need. OpenAI Codex and Cursor install the same plugins from their own manifests (see [Other hosts](#other-hosts)).
 One plugin folder works on all the Claude surfaces. Each surface loads the parts that it supports.
@@ -23,7 +24,7 @@ One plugin folder works on all the Claude surfaces. Each surface loads the parts
 
 The Inventor skills name only the Inventor API, so they work with any tool that drives Inventor: an add-in, a plugin, a Design Automation app, or any Inventor MCP server.
 An MCP server keeps the steps that belong to its own tools (ex. which tool to call to check the health of a feature) in its own skills, and its instructions can point a model to these plugins.
-`Pipelines/Scripts/Test-SkillPortability.ps1` fails when an Inventor skill names a tool or a script helper of one server.
+`Pipelines/Scripts/Test-SkillPortability.ps1` fails when an Inventor or Vault skill names a tool or a script helper of one server.
 
 ## Other hosts
 

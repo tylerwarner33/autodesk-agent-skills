@@ -9,6 +9,7 @@ Each `SKILL.md` is instructions for the model, so the documentation for people i
 | `inventor-api` | [inventor-api-traps](#inventor-api-traps), [inventor-modeling](#inventor-modeling), [inventor-drawings](#inventor-drawings) |
 | `inventor-ilogic` | [inventor-ilogic](#inventor-ilogic) |
 | `inventor-data` | [inventor-projects-and-files](#inventor-projects-and-files) |
+| `vault-api` | [vault-api-traps](#vault-api-traps) |
 
 ## aps-docs
 
@@ -147,3 +148,16 @@ Start it by name with `/inventor-data:inventor-projects-and-files`, or ask to sa
 - A file saved in a newer release, even a newer point release, does not open in an older one.
 - `MemberEditScope` of model states, Content Center inserts, and copies for a test.
 - Close only the documents that your code opened, drawings first. Never `Documents.CloseAll`.
+
+## vault-api-traps
+
+**Plugin:** `vault-api`
+**Source:** [`plugins/vault-api/skills/vault-api-traps/SKILL.md`](../plugins/vault-api/skills/vault-api-traps/SKILL.md)
+
+The Vault API facts that make code give a wrong answer with no error.
+Start it by name with `/vault-api:vault-api-traps`, or ask to write or fix code that calls the Vault API.
+
+- A search compares whole words, so a part of a part number finds nothing. Use `*`.
+- A search returns pages. Read until the bookmark is empty.
+- The state and the category of an old file version can be later values. Read the historical properties.
+- What an extension of the Vault Client must match in each release, and what can sign the user out.
