@@ -12,9 +12,9 @@
 #      (Pipelines/Scripts/Test-HostManifests.ps1)
 #   5. The tests of every skill that has a tests/ folder
 #   6. No em dash, en dash, or "e.g." in the written content
-#   7. CHANGELOG.md and the plugin versions: the format, the same version in
-#      each plugin.json, and in a pull request run, the next version
-#      (Pipelines/Scripts/Test-Changelog.ps1)
+#   7. CHANGELOG.md and the plugin versions: the format, the version of
+#      each plugin, and in a pull request run, the next version of each plugin
+#      that changed (Pipelines/Scripts/Test-Changelog.ps1)
 #
 # This workflow has no secrets. The token can only read the repository.
 # 'claude plugin validate' needs no sign-in. A pull request from a fork runs
@@ -106,9 +106,9 @@ jobs:
           fi
           echo "No forbidden characters."
 
-      # A pull request must add the next version to CHANGELOG.md and plugin.json (see
-      # .agents/rules/changelog.md). A manual run checks only the format and that the
-      # 2 versions are the same.
+      # A pull request must add the next version of each plugin that it changes to
+      # CHANGELOG.md and plugin.json (see .agents/rules/changelog.md). A manual run
+      # checks only the format and that the 2 versions of each plugin are the same.
       - name: Check Changelog
         shell: pwsh
         env:

@@ -76,7 +76,7 @@ From the repository root:
 claude plugin validate plugins/<plugin>
 ```
 
-`validate` must report no error and no warning in the manifests and the skills. A skill change is also a new plugin version: open `.agents/rules/changelog.md`.
+`validate` must report no error and no warning in the manifests and the skills. A skill change is also a new version of its plugin: open `.agents/rules/changelog.md`.
 
 To test the skill in a session, load the working folder as the plugin. Nothing is installed:
 

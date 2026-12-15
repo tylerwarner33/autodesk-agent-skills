@@ -1,6 +1,6 @@
 ---
 name: Changelog
-description: How each pull request adds a new plugin version to CHANGELOG.md and plugin.json, and the format
+description: How a pull request adds a new version of each plugin that it changes to CHANGELOG.md and plugin.json, and the format
 triggers:
   - Before you create or update a pull request
   - Editing CHANGELOG.md, or the version in a plugins/<plugin>/.claude-plugin/, .codex-plugin/, or .cursor-plugin/ plugin.json
@@ -11,35 +11,37 @@ globs:
   - "plugins/*/.cursor-plugin/plugin.json"
 ---
 
-## Why each pull request adds a version
+## Each plugin has its own version
 
-Each pull request is one new version of every plugin. All plugins share one version, so a user never has to compare versions across plugins. The version is in these places, and they must be the same:
+A user installs the plugins one at a time, so a version says what changed in that one plugin. A pull request adds a new version for each plugin that it changes, and for no other plugin. The version is in these places, and they must be the same:
 
-- The newest section of `CHANGELOG.md`, where users see what changed.
-- `"version"` in `plugins/<plugin>/.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json` of **every** plugin. Claude updates an installed plugin only when this value changes. A merge that does not change it reaches nobody.
+- The newest section of that plugin in `CHANGELOG.md`, where users see what changed.
+- `"version"` in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json` of that plugin. Claude updates an installed plugin only when this value changes. A change to a plugin with no new version reaches nobody.
 
-A plugin that did not change also gets the new version. Its users get an update with no change, which does no harm.
-
-A change that users do not see (ex. a docs fix) is still a patch version with a short entry.
-Many pull requests can merge on the same day. Each one has its own version.
+| The pull request changes | New version |
+|---|---|
+| A file in `plugins/<plugin>/` | One for that plugin |
+| Files in 2 plugins | One for each of the 2 plugins, each with its own section |
+| Only `README.md` in `plugins/<plugin>/.claude-plugin/` or `plugins/<plugin>/skills/` | None. These files are notes for the people who work on the plugin. |
+| Only files outside `plugins/` (ex. `Docs/`, `.agents/`, `Pipelines/`, `evals/`) | None, and no section in `CHANGELOG.md` |
 
 ## Format
 
 ```markdown
-## [1.3.0] - 2026-10-20
+## [inventor-api 3.1.0] - 2026-12-20
 
 ### Added
-- A new skill, option, or document. ([PR #12](https://github.com/tylerwarner33/autodesk-agent-skills/pull/12))
+- A new skill, option, or document. ([PR #16](https://github.com/tylerwarner33/autodesk-agent-skills/pull/16))
 
 ### Fixed
-- A defect that is corrected. ([PR #12](https://github.com/tylerwarner33/autodesk-agent-skills/pull/12))
+- A defect that is corrected. ([PR #16](https://github.com/tylerwarner33/autodesk-agent-skills/pull/16))
 
-## [1.2.1] - 2026-10-20
+## [aps-documentation 3.0.2] - 2026-12-18
 ```
 
 | Rule | Detail |
 |---|---|
-| Section heading | `## [x.y.z] - yyyy-MM-dd`, one section for each pull request. The newest version is first. A date is not newer than the date above it, and not in the future. |
+| Section heading | `## [<plugin> x.y.z] - yyyy-MM-dd`, one section for each new version of a plugin. The newest section is first. A date is not newer than the date above it, and not in the future. |
 | Subsections | Only these, in this order: `Breaking`, `Added`, `Changed`, `Fixed`, `Removed`, `Security`. Leave out a subsection that has no entry. Do not write "None." |
 | Entry | One `- ` line for each change. Write what the user sees, not how the code changed. A second line of detail is an indented sub-item. |
 | PR link | End each entry with `([PR #<id>](<URL>))`. The PR number is known only after the PR exists: add the link in a second commit, or leave it out. |
@@ -47,7 +49,7 @@ Many pull requests can merge on the same day. Each one has its own version.
 
 ## Which version
 
-The subsections of your section decide the version. Start from the newest version on `main`:
+The subsections of the section decide the version. Start from the version of that plugin on `main`:
 
 | Your section has | Bump | Example from 1.2.1 |
 |---|---|---|
@@ -64,14 +66,22 @@ The subsections of your section decide the version. Start from the newest versio
 | `Removed` | Something that no longer exists. |
 | `Security` | A change that closes a risk. |
 
+A new plugin starts at 1.0.0, with an `Added` entry.
+A renamed plugin continues the version of its old name, with a `Breaking` entry in a section of the new name.
+A removed plugin has a last section with a `Breaking` entry. It has no manifest, so only `CHANGELOG.md` has that version.
+
+The sections with no plugin name (3.0.1 and older) are from the time when all plugins had one version. Do not change them, and do not add one.
+
 ## Steps
 
-1. Find the newest version on `main`: the first `## [` heading in `CHANGELOG.md`.
-2. Write your entries in a new section on top of it. Choose the version from the table above, and use today's date.
-3. Set the same version in `"version"` in the 3 manifests (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`) of every plugin.
+Do steps 1 to 3 for each plugin that you changed:
+
+1. Find its version on `main`: `"version"` in `plugins/<plugin>/.claude-plugin/plugin.json`.
+2. Write your entries in a new section on top of `CHANGELOG.md`. Choose the version from the table above, and use today's date.
+3. Set the same version in `"version"` in the 3 manifests (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`) of that plugin.
 4. After you create the pull request, add the PR link to each entry (optional).
 
-When another pull request merges first, merge the latest `main` into your branch, put your section on top of the other one, and compute your version again.
+When another pull request merges first, merge the latest `main` into your branch, put your sections on top of the other ones, and compute each version again.
 
 The PR validation workflow checks these rules on each pull request (see `.agents/rules/pipelines.md`).
 

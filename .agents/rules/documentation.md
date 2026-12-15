@@ -33,7 +33,7 @@ The PR validation workflow runs the same check. Keep the 2 patterns the same.
 
 | When you change | Also update |
 |---|---|
-| Anything, in any pull request | `CHANGELOG.md` (see `.agents/rules/changelog.md`) |
+| A file in `plugins/<plugin>/` | `CHANGELOG.md` and the version of that plugin (see `.agents/rules/changelog.md`) |
 | The pull request process | `CONTRIBUTING.md`, `.agents/rules/changelog.md` |
 | A skill's purpose or name | `README.md` skills table, `Docs/Skill-Catalog.md` |
 | A plugin or the marketplace | `README.md`, `Docs/Claude-Plugin-Distribution.md`, `Docs/Setup-Guide.md` |

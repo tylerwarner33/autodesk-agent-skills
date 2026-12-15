@@ -1,9 +1,9 @@
 # Changelog
 
-The changes to the autodesk-agent-skills plugins and tooling that users see.
-Each pull request adds one section with a new version of every plugin, so many versions can have the same date.
-All plugins share one version, which is also in `plugins/<plugin>/.claude-plugin/plugin.json`. Claude updates an installed plugin when that version changes.
-The newest version is first. The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/): a `Breaking` entry bumps the major version, an `Added` entry the minor version, and other entries the patch version.
+The changes to the autodesk-agent-skills plugins that users see.
+Each plugin has its own version, and each section is one new version of the plugin in its heading. The version is also in `plugins/<plugin>/.claude-plugin/plugin.json`. Claude updates an installed plugin when that version changes.
+The sections with no plugin name (3.0.1 and older) are for all the plugins of that time, which had one version.
+The newest section is first. The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/): a `Breaking` entry bumps the major version, an `Added` entry the minor version, and other entries the patch version.
 See [.agents/rules/changelog.md](.agents/rules/changelog.md).
 
 ## [3.0.1] - 2026-11-24

@@ -10,14 +10,14 @@ For instructions to a coding agent that works on this repository, see [AGENTS.md
 ## Before you start
 
 - **Check the existing skills first.** A skill that is close to what you need may need a new section, not a new skill. See [Docs/Skill-Catalog.md](Docs/Skill-Catalog.md).
-- **Know that each version ships.** Claude updates a plugin when `version` in its `plugin.json` changes. A merge to `main` that does not change it reaches nobody.
+- **Know that each version ships.** Claude updates a plugin when `version` in its `plugin.json` changes. A change to a plugin that does not change it reaches nobody.
 - **Know the review tier.** A skill with `scripts/` or `assets/`, a hook, or an MCP server runs code on the user machine. It is tier 2. Say so in the pull request description.
 
 ## Make the change
 
 1. Branch from `main`. Use a name that describes the change (ex. `feature/aps-auth-skill`, `fix/aps-docs-toc`).
 2. Make the change. Keep the diff small: one subject for each pull request.
-3. Add a new version to [CHANGELOG.md](CHANGELOG.md) and the `plugin.json` of every plugin. See [Changelog and version](#changelog-and-version).
+3. For each plugin that you changed, add a new version to [CHANGELOG.md](CHANGELOG.md) and to its manifests. See [Changelog and version](#changelog-and-version).
 4. Test the change from the repository root. Each command must report no error and no warning in the manifests:
 
    ```
@@ -31,11 +31,12 @@ For instructions to a coding agent that works on this repository, see [AGENTS.md
 
 ## Changelog and version
 
-`CHANGELOG.md` is where users see what changed. Each pull request is one new version of every plugin (all plugins share one version), with one section in `CHANGELOG.md`.
+`CHANGELOG.md` is where users see what changed. Each plugin has its own version. A pull request adds one new version, with one section in `CHANGELOG.md`, for each plugin that it changes.
+A pull request that changes no plugin (ex. only `Docs/`) adds no version and no section.
 
-1. Add a section on top of the newest one: `## [x.y.z] - <today>` (ex. `## [1.1.0] - 2026-11-02`).
+1. Add a section on top of the newest one: `## [<plugin> x.y.z] - <today>` (ex. `## [inventor-api 3.1.0] - 2026-12-20`).
 2. Put each entry under one of these subsections, in this order: `Breaking`, `Added`, `Changed`, `Fixed`, `Removed`, `Security`. Write what a user sees, not how the code changed.
-3. Choose the version from the newest version on `main`:
+3. Choose the version from the version of that plugin on `main`. A new plugin starts at 1.0.0:
 
    | Your section has | Bump | Example from 1.2.1 |
    |---|---|---|
@@ -43,7 +44,7 @@ For instructions to a coding agent that works on this repository, see [AGENTS.md
    | An `Added` entry, and no `Breaking` | Minor | 1.3.0 |
    | Only `Changed`, `Fixed`, `Removed`, or `Security` | Patch | 1.2.2 |
 
-4. Set the same version in `"version"` in `plugins/<plugin>/.claude-plugin/plugin.json` of every plugin.
+4. Set the same version in `"version"` in the 3 manifests of that plugin: `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and `.cursor-plugin/plugin.json`.
 
 The full format is in [.agents/rules/changelog.md](.agents/rules/changelog.md).
 
@@ -53,9 +54,9 @@ All changes go through a pull request to `main`. Do not push to `main`.
 
 - **Title:** say what changes, in the imperative (ex. "Add an APS authentication skill").
 - **Description:** a summary, and how you tested the change. For a skill, paste a short transcript that shows the skill starting from a plain request.
-- **Checks:** the PR validation workflow runs on each push. It checks the skill frontmatter, the manifests, the skill tests, the forbidden characters, and the changelog and version. The `Validate` check must pass, and the branch must be up to date with `main`. If `main` changed, click **Update branch**.
+- **Checks:** the PR validation workflow runs on each push. It checks the skill frontmatter, the manifests, the skill tests, the forbidden characters, and the changelog and plugin versions. The `Validate` check must pass, and the branch must be up to date with `main`. If `main` changed, click **Update branch**.
 - **Approval:** `.github/CODEOWNERS` makes the owner the required reviewer. The `main` ruleset requires 1 approval from a code owner. The owner merges their own pull request with the admin bypass, because GitHub does not let an author approve their own pull request.
-- **Merge:** squash only. Each pull request is one version, so it is one commit on `main`.
+- **Merge:** squash only. Each pull request is one commit on `main`.
 
 ## Writing style
 

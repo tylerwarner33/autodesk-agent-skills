@@ -2,7 +2,6 @@
 
 ![Hosts](https://img.shields.io/badge/Hosts-Claude%20%7C%20Codex%20%7C%20Cursor-blue.svg)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftylerwarner33%2Fautodesk-agent-skills%2Fmain%2Fplugins%2Faps-documentation%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=brightgreen)](CHANGELOG.md)
 
 Agent skills for Autodesk development, in the [Agent Skills](https://agentskills.io) format, split into plugins by focus: Autodesk Platform Services (APS) documentation, the Inventor API, Inventor iLogic, and Inventor data management.
 This repository is a plugin marketplace (`tylerwarner-autodesk`) for Claude, OpenAI Codex, and Cursor. Add it once, then add only the plugins that you need.
@@ -58,6 +57,8 @@ Full steps and troubleshooting: [Docs/Setup-Guide.md](Docs/Setup-Guide.md).
 
 ### Plugins
 
+Each plugin has its own version. See [CHANGELOG.md](CHANGELOG.md).
+
 | Plugin | Focus |
 |---|---|
 | `aps-documentation` | Autodesk Platform Services (APS) answers from the live documentation |
@@ -103,8 +104,8 @@ plugins/<plugin>/        -> one plugin: a manifest for each host (.claude-plugin
 | [Contributing-Skills.md](Docs/Contributing-Skills.md) | How to author, test, and submit a skill |
 | [Security-And-Governance.md](Docs/Security-And-Governance.md) | Risk tiers, repository controls, and incident response |
 | [Agent-Instructions.md](Docs/Agent-Instructions.md) | The standard for `AGENTS.md` and on-demand rules, across AI clients |
-| [CHANGELOG.md](CHANGELOG.md) | What changed in each version of the plugins, newest first |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | The pull request process, and how to add a changelog entry and the next version |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each version of each plugin, newest first |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | The pull request process, and how to add a changelog entry and the next version of a plugin |
 
 ## License
 

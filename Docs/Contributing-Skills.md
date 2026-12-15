@@ -77,7 +77,7 @@ Frontmatter limits:
 
 1. Branch from `main`, add your skill under `plugins/<plugin>/skills/<kebab-case-name>/`.
 2. Add a row to the skills table in the repo `README.md`, and a section for the skill in `Docs/Skill-Catalog.md`.
-3. Add a new minor version to `CHANGELOG.md`, with the skill under `### Added`, and set the same version in the `plugin.json` of every plugin (see [CONTRIBUTING.md](../CONTRIBUTING.md#changelog-and-version)). A skill folder has no changelog of its own.
+3. Add a new minor version of the plugin to `CHANGELOG.md`, with the skill under `### Added`, and set the same version in the 3 manifests of that plugin (see [CONTRIBUTING.md](../CONTRIBUTING.md#changelog-and-version)). A skill folder has no changelog of its own.
 4. Open a PR. Describe what the skill does and paste a short transcript snippet showing it triggering correctly.
 5. Read the full diff. A skill with `scripts/` or `assets/` is tier 2: say so in the PR description (see [Security-And-Governance.md](./Security-And-Governance.md#content-risk-tiers)).
 

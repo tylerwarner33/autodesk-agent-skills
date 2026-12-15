@@ -19,10 +19,10 @@ globs:
 ## Manifests
 
 - The repository root is the marketplace. Each plugin is `plugins/<plugin>/`: `marketplace.json` lists it with `"source": "./plugins/<plugin>"`, and Claude installs only that folder. Keep files that users do not need (docs, evals, pipelines) outside `plugins/`.
-- `version` in `plugin.json` is the plugin version. All plugins share one version. Users get a change only when it changes, so each pull request bumps it in every `plugin.json`, with the same version on top of `CHANGELOG.md`. Open `.agents/rules/changelog.md`. Do not put a `version` in `marketplace.json`: the one in `plugin.json` wins, and 2 copies can disagree.
+- `version` in `plugin.json` is the plugin version. Each plugin has its own version. Users get a change only when it changes, so a pull request bumps it in each plugin that it changes, and in no other plugin, with the same version on top of `CHANGELOG.md`. Open `.agents/rules/changelog.md`. Do not put a `version` in `marketplace.json`: the one in `plugin.json` wins, and 2 copies can disagree.
 - Names are a contract: the marketplace `tylerwarner-autodesk`, and the plugins `aps-documentation`, `inventor-api`, `inventor-ilogic`, and `inventor-data`. Skills show as `/<plugin>:<skill>`, and the install id is `<plugin>@tylerwarner-autodesk`.
 - Split plugins by focus, as `<product>-<area>` (ex. `inventor-ilogic`). Do not add a `-skills` suffix: the plugin name is the slash prefix of each skill, and a plugin can later also hold a hook or an MCP server.
-- The marketplace is for Autodesk plugins only. A plugin that is not for Autodesk goes in a different marketplace. To add an Autodesk plugin, add `plugins/<name>/` with its own `.claude-plugin/plugin.json` (with the shared version), `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `.claude-plugin/README.md`, `skills/README.md`, and `LICENSE`. Add an entry for it to each of the 3 marketplaces, in the same order.
+- The marketplace is for Autodesk plugins only. A plugin that is not for Autodesk goes in a different marketplace. To add an Autodesk plugin, add `plugins/<name>/` with its own `.claude-plugin/plugin.json` (with version 1.0.0), `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `.claude-plugin/README.md`, `skills/README.md`, and `LICENSE`. Add an entry for it to each of the 3 marketplaces, in the same order.
 
 ## Manifests for other hosts
 
@@ -47,7 +47,7 @@ A plugin name is the install id on each machine, so a rename breaks each install
 
 1. Move the folder (`git mv plugins/<old> plugins/<new>`) and change `name` in its `plugin.json`.
 2. Add an entry to the top-level `renames` map in `marketplace.json`: `"<old>": "<new>"`. For a removed plugin, use `"<old>": null`. Treat the map as append-only history: never edit or delete an entry. For a second rename, add a new entry, because Claude Code follows the chain from the oldest name.
-3. Add a `Breaking` entry to `CHANGELOG.md`. Claude Code moves the settings to the new name, but a user of a marketplace from git must run `claude plugin install <new>@tylerwarner-autodesk` once.
+3. Add a section with a `Breaking` entry to `CHANGELOG.md`, with the new name and the next major version of the old name. For a removed plugin, use the old name. Claude Code moves the settings to the new name, but a user of a marketplace from git must run `claude plugin install <new>@tylerwarner-autodesk` once.
 4. Change every doc, rule, and eval that names the old plugin. Leave the old name in the `CHANGELOG.md` history and in `evals/*/results/`.
 
 A rename of the marketplace changes `extraKnownMarketplaces` on each machine, and no `renames` map exists for it. Do not rename the marketplace.

@@ -25,7 +25,7 @@ The instructions a model needs to *use* a skill are in that skill's own `SKILL.m
 | `.agents/rules/` | On-demand rules for agents that work on this repository (listed below) |
 | `Docs/` | Documentation |
 | `evals/<skill-name>/` | The eval suite of one skill: cases, graders, and a quality spec. See `evals/README.md`. The `results/` folders are local only. |
-| `CHANGELOG.md` | What changed for users. One section for each pull request: `## [x.y.z] - yyyy-MM-dd`. The only changelog in the repository. |
+| `CHANGELOG.md` | What changed for users. One section for each new version of a plugin: `## [<plugin> x.y.z] - yyyy-MM-dd`. The only changelog in the repository. |
 | `CONTRIBUTING.md` | The pull request process for people |
 
 ## Working Principles
@@ -33,11 +33,11 @@ The instructions a model needs to *use* a skill are in that skill's own `SKILL.m
 - **Everything reaches `main` through a pull request.** Branch from `main` with a name that describes the change (ex. `docs/update-setup-guide`). Never push to `main`.
 - **Each version ships to every installed copy.** Claude updates a copy when `version` in `plugins/<plugin>/.claude-plugin/plugin.json` changes. Treat a change to `plugins/` or `.claude-plugin/` like a code change: small diffs, and a full read of the diff before a PR.
 - **No secrets anywhere.** No tokens, keys, or connection strings in skills, docs, scripts, or commits.
-- **Each pull request adds the next version.** One new section on top of `CHANGELOG.md`, and the same version in the `plugin.json` of every plugin. All plugins share one version. Open `.agents/rules/changelog.md` for the format and the version rule.
+- **Each plugin has its own version.** A pull request adds the next version for each plugin that it changes, and for no other plugin: one new section on top of `CHANGELOG.md`, and the same version in the 3 manifests of that plugin. A pull request that changes no plugin adds no version. Open `.agents/rules/changelog.md` for the format and the version rule.
 - **Keep each plugin self-contained.** A user can install one plugin without the others, so a skill names only the skills of its own plugin. An Inventor skill names no tool or script helper of one MCP server. `Pipelines/Scripts/Test-SkillPortability.ps1` checks both.
 - **Validate before a PR.** From the repository root, run `claude plugin validate .` and `claude plugin validate plugins/<plugin>` for each plugin (no error and no warning in the manifests), and `./Pipelines/Scripts/Test-HostManifests.ps1 -SourcesDirectory .` for the Codex and Cursor manifests. For a skill with `scripts/`, also run `python -m unittest discover -s tests` from the skill folder. The PR validation workflow runs these checks and more on each pull request, and a pull request cannot merge until it passes.
 - **Write in ASD-STE100.** Use `-`, never an em dash, and `ex.` instead of `e.g.`, in all written content.
-- **The first release is 1.0.0.**
+- **The first release of a plugin is 1.0.0.**
 
 ## On-Demand Rules
 
