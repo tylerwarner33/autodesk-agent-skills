@@ -34,7 +34,7 @@ For instructions to a coding agent that works on this repository, see [AGENTS.md
 `CHANGELOG.md` is where users see what changed. Each plugin has its own version. A pull request adds one new version, with one section in `CHANGELOG.md`, for each plugin that it changes.
 A pull request that changes no plugin (ex. only `Docs/`) adds no version and no section.
 
-1. Add a section on top of the newest one: `## [<plugin> x.y.z] - <today>` (ex. `## [inventor-api 3.2.0] - 2026-12-20`).
+1. Add a section on top of the newest one: `## [<plugin> x.y.z] - <today>` (ex. `## [inventor-api 1.1.0] - 2026-12-20`).
 2. Put each entry under one of these subsections, in this order: `Breaking`, `Added`, `Changed`, `Fixed`, `Removed`, `Security`. Write what a user sees, not how the code changed.
 3. Choose the version from the version of that plugin on `main`. A new plugin starts at 1.0.0:
 

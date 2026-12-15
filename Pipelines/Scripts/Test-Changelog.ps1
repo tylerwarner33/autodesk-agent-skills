@@ -16,14 +16,13 @@
 	   The oldest sections are '## [x.y.z] - yyyy-MM-dd', with no plugin name. They
 	   are from the time when all plugins had one version. No new one can be added.
 	2. The 'version' in each plugins/<plugin>/.claude-plugin/plugin.json is the
-	   newest version of that plugin in CHANGELOG.md. A plugin with no section of
-	   its own has the newest version with no plugin name. Claude Code updates an
+	   newest version of that plugin in CHANGELOG.md. Claude Code updates an
 	   installed plugin only when that version changes.
 	3. With -BaseRef: each plugin with a changed file has exactly one new section on
 	   top of the sections of BaseRef, and no other plugin has one. The version is
 	   the next one of that plugin: a Breaking entry bumps the major version, an
-	   Added entry the minor version, and other entries the patch version. A new
-	   plugin starts at 1.0.0. A renamed plugin ('renames' in marketplace.json)
+	   Added entry the minor version, and other entries the patch version. The first
+	   section of a plugin is 1.0.0. A renamed plugin ('renames' in marketplace.json)
 	   continues the version of its old name. A removed plugin has a last section.
 	   The README.md in .claude-plugin/ and in skills/ has only notes for the people
 	   who work on the plugin, so a change to it needs no version.
@@ -167,7 +166,6 @@ foreach ($manifestPath in $manifests) {
 	$relative = "plugins/$plugin/$manifestFile"
 	$versions[$plugin] = "$((Get-Content -LiteralPath $manifestPath.FullName -Raw -Encoding UTF8 | ConvertFrom-Json).version)"
 	$newest = $sections | Where-Object Plugin -CEQ $plugin | Select-Object -First 1
-	if (-not $newest) { $newest = $sections | Where-Object Plugin -CEQ '' | Select-Object -First 1 }
 	if (-not $newest) {
 		Write-PipelineError "$file has no section for the plugin '$plugin'. Add '## [$plugin x.y.z] - <today>'."
 	} elseif ($versions[$plugin] -cne "$($newest.Version)") {
@@ -193,6 +191,7 @@ if ($BaseRef) {
 		exit 1
 	}
 	$newSections = @($sections | Select-Object -First $newCount)
+	$baseSections = @($sections | Select-Object -Skip $newCount)
 
 	# No rename detection: a file that moves to another plugin changes both plugins.
 	$changedFiles = @(& git -C $SourcesDirectory diff --name-only --no-renames $BaseRef -- plugins)
@@ -218,17 +217,17 @@ if ($BaseRef) {
 			continue
 		}
 
-		$baseManifest = Get-FileAtRef $BaseRef "plugins/$plugin/$manifestFile"
-		if (-not $baseManifest -and $oldNames.ContainsKey($plugin)) {
-			$baseManifest = Get-FileAtRef $BaseRef "plugins/$($oldNames[$plugin])/$manifestFile"
+		$base = $baseSections | Where-Object Plugin -CEQ $plugin | Select-Object -First 1
+		if (-not $base -and $oldNames.ContainsKey($plugin)) {
+			$base = $baseSections | Where-Object Plugin -CEQ $oldNames[$plugin] | Select-Object -First 1
 		}
-		if ($baseManifest) {
-			$baseVersion = [version]($baseManifest | ConvertFrom-Json).version
+		if ($base) {
+			$baseVersion = $base.Version
 			$expected = Get-NextVersion $baseVersion $own[0].Subs
 			$reason = "the version on the target branch is $baseVersion, and $bumpRule"
 		} else {
 			$expected = [version]'1.0.0'
-			$reason = 'a new plugin starts at 1.0.0'
+			$reason = 'the first version of a plugin is 1.0.0'
 		}
 		if ($own[0].Version -ne $expected) {
 			Write-PipelineError "The new version of '$plugin' must be $expected, not $($own[0].Version): $reason."

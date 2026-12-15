@@ -94,7 +94,7 @@ Run each command in order.
 
 - In claude.ai or the desktop app, open **Customize > Plugins > <plugin>**. The version must be the newest version of that plugin in [CHANGELOG.md](../CHANGELOG.md).
 - In Claude Code, run `claude plugin list`. The list must show `<plugin>@tylerwarner-autodesk` with the newest version of that plugin in [CHANGELOG.md](../CHANGELOG.md).
-- Each plugin has its own version, so the versions can be different. A plugin with no section of its own in the changelog has version 3.1.0.
+- Each plugin has its own version, so the versions can be different. They started again at 1.0.0 after the shared version 3.1.0, so 1.0.0 is newer than 3.1.0.
 
 ## Troubleshooting
 

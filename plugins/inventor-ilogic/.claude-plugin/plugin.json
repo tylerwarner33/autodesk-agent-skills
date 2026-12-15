@@ -1,6 +1,6 @@
 {
   "name": "inventor-ilogic",
-  "version": "3.1.0",
+  "version": "1.0.0",
   "displayName": "Inventor iLogic",
   "description": "How Autodesk Inventor iLogic rules behave when code changes a document: triggers, cost, rule text, and the Security Alert.",
   "author": {

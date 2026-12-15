@@ -86,7 +86,7 @@ flowchart LR
 1. The repository root is the marketplace (`.claude-plugin/marketplace.json`, name `tylerwarner-autodesk`). Each plugin is in `plugins/<plugin>/` (`.claude-plugin/plugin.json` in that folder, `"source": "./plugins/<plugin>"` in the marketplace). The installed copy holds only the plugin folder, so Claude does not load the docs, evals, or pipelines. Claude Code also keeps a full clone of the repository in `~/.claude/plugins/marketplaces/`, and that clone has all the folders.
 2. A user adds the marketplace, then installs the plugins that they need. In claude.ai or the desktop app, a plugin is saved to the account, and it syncs to Claude Code when Claude Code is signed in to the same account. A plugin installed from the Claude Code command line stays on that machine.
 3. The version is `"version"` in `plugins/<plugin>/.claude-plugin/plugin.json`. Each plugin has its own version. Claude installs a new copy only when that value changes. A pull request bumps it in each plugin that it changes, and adds the same version to [CHANGELOG.md](../CHANGELOG.md).
-4. The `renames` map in `marketplace.json` keeps the history of plugin names. Version 3.0.0 renamed `autodesk-skills` to `aps-documentation`. Claude Code moves the settings of a renamed plugin, and a user of this marketplace runs `claude plugin install aps-documentation@tylerwarner-autodesk` once.
+4. The `renames` map in `marketplace.json` keeps the history of plugin names. The shared version 3.0.0 renamed `autodesk-skills` to `aps-documentation`. Claude Code moves the settings of a renamed plugin, and a user of this marketplace runs `claude plugin install aps-documentation@tylerwarner-autodesk` once.
 
 ## Install
 
