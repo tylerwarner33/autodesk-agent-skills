@@ -1,9 +1,9 @@
 # autodesk-agent-skills
 
 Agent skills for Autodesk development, split into plugins by focus.
-This repository is a Claude plugin marketplace (`tylerwarner-autodesk`). The marketplace is at the repository root, and each plugin is in `plugins/<plugin>/`: `aps-documentation`, `inventor-api`, `inventor-ilogic`, and `inventor-data`.
+This repository is a Claude plugin marketplace (`tylerwarner-autodesk`). The marketplace is at the repository root, and each plugin is in `plugins/<plugin>/`: `aps-documentation`, `inventor-api`, `inventor-ilogic`, `inventor-data`, and `vault-api`.
 Claude Code, claude.ai, the Claude desktop app, and Cowork install a plugin straight from this GitHub repo (`tylerwarner33/autodesk-agent-skills`) and update it when `version` in its `plugin.json` changes.
-The Inventor skills name only the Inventor API, so they work with any tool that drives Inventor. The steps that belong to one Inventor MCP server stay in that server's own skills.
+The Inventor skills name only the Inventor API, so they work with any tool that drives Inventor. The Vault skill names only the Vault API, for the same reason. The steps that belong to one MCP server stay in that server's own skills.
 Keep each skill working on all of these surfaces: see `Docs/Claude-Plugin-Distribution.md#surfaces`.
 See `README.md` for the overview and `Docs/` for the full documentation set.
 
@@ -34,7 +34,7 @@ The instructions a model needs to *use* a skill are in that skill's own `SKILL.m
 - **Each version ships to every installed copy.** Claude updates a copy when `version` in `plugins/<plugin>/.claude-plugin/plugin.json` changes. Treat a change to `plugins/` or `.claude-plugin/` like a code change: small diffs, and a full read of the diff before a PR.
 - **No secrets anywhere.** No tokens, keys, or connection strings in skills, docs, scripts, or commits.
 - **Each pull request adds the next version.** One new section on top of `CHANGELOG.md`, and the same version in the `plugin.json` of every plugin. All plugins share one version. Open `.agents/rules/changelog.md` for the format and the version rule.
-- **Keep each plugin self-contained.** A user can install one plugin without the others, so a skill names only the skills of its own plugin. An Inventor skill names no tool or script helper of one MCP server. `Pipelines/Scripts/Test-SkillPortability.ps1` checks both.
+- **Keep each plugin self-contained.** A user can install one plugin without the others, so a skill names only the skills of its own plugin. An Inventor or Vault skill names no tool or script helper of one MCP server. `Pipelines/Scripts/Test-SkillPortability.ps1` checks both.
 - **Validate before a PR.** From the repository root, run `claude plugin validate .` and `claude plugin validate plugins/<plugin>` for each plugin (no error and no warning in the manifests), and `./Pipelines/Scripts/Test-HostManifests.ps1 -SourcesDirectory .` for the Codex and Cursor manifests. For a skill with `scripts/`, also run `python -m unittest discover -s tests` from the skill folder. The PR validation workflow runs these checks and more on each pull request, and a pull request cannot merge until it passes.
 - **Write in ASD-STE100.** Use `-`, never an em dash, and `ex.` instead of `e.g.`, in all written content.
 - **The first release is 1.0.0.**

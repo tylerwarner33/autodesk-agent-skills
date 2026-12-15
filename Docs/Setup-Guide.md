@@ -1,6 +1,6 @@
 # Setup Guide
 
-How to install, update, verify, and remove the plugins of the `tylerwarner-autodesk` marketplace: `aps-documentation`, `inventor-api`, `inventor-ilogic`, and `inventor-data`. Install only the plugins that you need.
+How to install, update, verify, and remove the plugins of the `tylerwarner-autodesk` marketplace: `aps-documentation`, `inventor-api`, `inventor-ilogic`, `inventor-data`, and `vault-api`. Install only the plugins that you need.
 The plugins work in Claude Code, in chat on claude.ai and in the Claude desktop app, in Cowork, in OpenAI Codex, and in Cursor.
 
 ## Requirements
@@ -42,7 +42,7 @@ The plugins sync to Claude Code when Claude Code is signed in to the same accoun
    claude plugin install <plugin>@tylerwarner-autodesk
    ```
 
-   Ex. `claude plugin install inventor-api@tylerwarner-autodesk`. The plugins are `aps-documentation`, `inventor-api`, `inventor-ilogic`, and `inventor-data`.
+   Ex. `claude plugin install inventor-api@tylerwarner-autodesk`. The plugins are `aps-documentation`, `inventor-api`, `inventor-ilogic`, `inventor-data`, and `vault-api`.
 
 3. Start a new Claude Code session. Type `/<plugin>:` (ex. `/inventor-api:`) and check that its skills are in the list.
 

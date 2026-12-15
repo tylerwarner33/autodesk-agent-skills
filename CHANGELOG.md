@@ -6,6 +6,12 @@ All plugins share one version, which is also in `plugins/<plugin>/.claude-plugin
 The newest version is first. The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/): a `Breaking` entry bumps the major version, an `Added` entry the minor version, and other entries the patch version.
 See [.agents/rules/changelog.md](.agents/rules/changelog.md).
 
+## [3.1.0] - 2026-12-14
+
+### Added
+- The plugin `vault-api`, with the skill `vault-api-traps`: the facts about the Autodesk Vault API that make code give a wrong answer with no error. To get it, run `claude plugin marketplace update tylerwarner-autodesk`, then `claude plugin install vault-api@tylerwarner-autodesk`.
+- The PR validation check that an Inventor skill names no tool of one MCP server also checks the Vault skills.
+
 ## [3.0.1] - 2026-11-24
 
 ### Changed

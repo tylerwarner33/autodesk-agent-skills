@@ -32,6 +32,7 @@ claude plugin install aps-documentation@tylerwarner-autodesk
 claude plugin install inventor-api@tylerwarner-autodesk
 claude plugin install inventor-ilogic@tylerwarner-autodesk
 claude plugin install inventor-data@tylerwarner-autodesk
+claude plugin install vault-api@tylerwarner-autodesk
 ```
 
 If you installed `autodesk-skills` before version 3.0.0, it is now `aps-documentation`. Run `claude plugin marketplace update tylerwarner-autodesk`, then `claude plugin install aps-documentation@tylerwarner-autodesk` once.
@@ -64,6 +65,7 @@ Full steps and troubleshooting: [Docs/Setup-Guide.md](Docs/Setup-Guide.md).
 | `inventor-api` | Inventor API facts for code that drives Inventor: COM interop traps, modeling, drawings |
 | `inventor-ilogic` | How iLogic rules behave when code changes a document |
 | `inventor-data` | Inventor projects, Vault read-only files, saved versions, model states, copies |
+| `vault-api` | Vault API facts for code that calls the Vault web services: search, paging, versions, errors, extensions |
 
 ### Skills
 
@@ -77,6 +79,7 @@ Claude loads a skill by itself when a request matches it. To start one by name, 
 | [`inventor-drawings`](Docs/Skill-Catalog.md#inventor-drawings) | `inventor-api` | Sheets, views, balloons and leaders, styles and templates, and images of a sheet |
 | [`inventor-ilogic`](Docs/Skill-Catalog.md#inventor-ilogic) | `inventor-ilogic` | Parameter triggers and their cost, rules off for a batch, rule text, error dialogs, and the Security Alert |
 | [`inventor-projects-and-files`](Docs/Skill-Catalog.md#inventor-projects-and-files) | `inventor-data` | Projects and library paths, Vault read-only files, saved versions, model states, Content Center, copies, and which documents to close |
+| [`vault-api-traps`](Docs/Skill-Catalog.md#vault-api-traps) | `vault-api` | Whole-word search, paging, master ids and version ids, the state of old file versions, error numbers, and extensions of the Vault Client |
 
 ## Repo Structure
 

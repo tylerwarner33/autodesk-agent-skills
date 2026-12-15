@@ -1,6 +1,6 @@
 # Contributing to autodesk-agent-skills
 
-This repository is the `tylerwarner-autodesk` Claude plugin marketplace, for Claude Code, claude.ai, the Claude desktop app, and Cowork. It has one plugin for each focus: `aps-documentation`, `inventor-api`, `inventor-ilogic`, and `inventor-data`.
+This repository is the `tylerwarner-autodesk` Claude plugin marketplace, for Claude Code, claude.ai, the Claude desktop app, and Cowork. It has one plugin for each focus: `aps-documentation`, `inventor-api`, `inventor-ilogic`, `inventor-data`, and `vault-api`.
 Read this document before you open a pull request.
 
 For how to write a skill, see [Docs/Contributing-Skills.md](Docs/Contributing-Skills.md).
