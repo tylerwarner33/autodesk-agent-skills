@@ -31,6 +31,7 @@ claude plugin install aps-documentation@tylerwarner-autodesk
 claude plugin install inventor-api@tylerwarner-autodesk
 claude plugin install inventor-ilogic@tylerwarner-autodesk
 claude plugin install inventor-data@tylerwarner-autodesk
+claude plugin install vault-api@tylerwarner-autodesk
 ```
 
 If you installed `autodesk-skills` before version 3.0.0, it is now `aps-documentation`. Run `claude plugin marketplace update tylerwarner-autodesk`, then `claude plugin install aps-documentation@tylerwarner-autodesk` once.
@@ -59,12 +60,13 @@ Full steps and troubleshooting: [Docs/Setup-Guide.md](Docs/Setup-Guide.md).
 
 Each plugin has its own version. See [CHANGELOG.md](CHANGELOG.md).
 
-| Plugin | Focus |
-|---|---|
-| `aps-documentation` | Autodesk Platform Services (APS) answers from the live documentation |
-| `inventor-api` | Inventor API facts for code that drives Inventor: COM interop traps, modeling, drawings |
-| `inventor-ilogic` | How iLogic rules behave when code changes a document |
-| `inventor-data` | Inventor projects, Vault read-only files, saved versions, model states, copies |
+| Plugin | Version | Focus |
+|---|---|---|
+| `aps-documentation` | [![aps-documentation version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftylerwarner33%2Fautodesk-agent-skills%2Fmain%2Fplugins%2Faps-documentation%2F.claude-plugin%2Fplugin.json&query=%24.version&label=&color=brightgreen)](CHANGELOG.md) | Autodesk Platform Services (APS) answers from the live documentation |
+| `inventor-api` | [![inventor-api version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftylerwarner33%2Fautodesk-agent-skills%2Fmain%2Fplugins%2Finventor-api%2F.claude-plugin%2Fplugin.json&query=%24.version&label=&color=brightgreen)](CHANGELOG.md) | Inventor API facts for code that drives Inventor: COM interop traps, modeling, drawings |
+| `inventor-ilogic` | [![inventor-ilogic version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftylerwarner33%2Fautodesk-agent-skills%2Fmain%2Fplugins%2Finventor-ilogic%2F.claude-plugin%2Fplugin.json&query=%24.version&label=&color=brightgreen)](CHANGELOG.md) | How iLogic rules behave when code changes a document |
+| `inventor-data` | [![inventor-data version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftylerwarner33%2Fautodesk-agent-skills%2Fmain%2Fplugins%2Finventor-data%2F.claude-plugin%2Fplugin.json&query=%24.version&label=&color=brightgreen)](CHANGELOG.md) | Inventor projects, Vault read-only files, saved versions, model states, copies |
+| `vault-api` | [![vault-api version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftylerwarner33%2Fautodesk-agent-skills%2Fmain%2Fplugins%2Fvault-api%2F.claude-plugin%2Fplugin.json&query=%24.version&label=&color=brightgreen)](CHANGELOG.md) | Vault API facts for code that calls the Vault web services: search, paging, versions, errors, extensions |
 
 ### Skills
 
@@ -78,6 +80,7 @@ Claude loads a skill by itself when a request matches it. To start one by name, 
 | [`inventor-drawings`](Docs/Skill-Catalog.md#inventor-drawings) | `inventor-api` | Sheets, views, balloons and leaders, styles and templates, and images of a sheet |
 | [`inventor-ilogic`](Docs/Skill-Catalog.md#inventor-ilogic) | `inventor-ilogic` | Parameter triggers and their cost, rules off for a batch, rule text, error dialogs, and the Security Alert |
 | [`inventor-projects-and-files`](Docs/Skill-Catalog.md#inventor-projects-and-files) | `inventor-data` | Projects and library paths, Vault read-only files, saved versions, model states, Content Center, copies, and which documents to close |
+| [`vault-api-traps`](Docs/Skill-Catalog.md#vault-api-traps) | `vault-api` | Whole-word search, paging, master ids and version ids, the state of old file versions, error numbers, and extensions of the Vault Client |
 
 ## Repo Structure
 

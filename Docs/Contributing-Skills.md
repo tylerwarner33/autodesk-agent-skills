@@ -1,7 +1,7 @@
 # Contributing Skills
 
 How to author, test, and submit a skill to this repo.
-A skill is part of one Claude plugin of this marketplace: `aps-documentation`, `inventor-api`, `inventor-ilogic`, or `inventor-data`. Put it in the plugin whose focus fits, or add a plugin for a new focus (see `.agents/rules/plugin-manifests.md`). Claude installs a new version when `version` in `plugin.json` changes.
+A skill is part of one Claude plugin of this marketplace: `aps-documentation`, `inventor-api`, `inventor-ilogic`, `inventor-data`, or `vault-api`. Put it in the plugin whose focus fits, or add a plugin for a new focus (see `.agents/rules/plugin-manifests.md`). Claude installs a new version when `version` in `plugin.json` changes.
 A skill must work in Claude Code, in chat on claude.ai and in the desktop app, and in Cowork. See [Claude-Plugin-Distribution.md](./Claude-Plugin-Distribution.md#surfaces).
 
 ## Anatomy of a skill

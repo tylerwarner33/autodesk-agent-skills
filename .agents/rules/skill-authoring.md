@@ -25,6 +25,7 @@ A skill in an `inventor-*` plugin must work with any tool that drives Inventor: 
 - Write the API calls in full. Do not use a script helper of one server (ex. `InTransaction`, `OpenOrReuseDocument`, `StartDeadline`).
 - Confirm each new API member in the Inventor API reference before you write it.
 - The steps of one server (which tool to call, what its result means) belong in that server's own skills.
+- The same rules apply to a skill in a `vault-*` plugin: name the Vault API members, not the tools of one MCP server (ex. `vault_search`).
 
 `Pipelines/Scripts/Test-SkillPortability.ps1` checks the tool names, the known helpers, and the skill names of other plugins.
 - Optional folders: `references/` (loaded on demand), `scripts/` (code the skill runs), `assets/` (templates, images), `tests/` (required when `scripts/` exists).

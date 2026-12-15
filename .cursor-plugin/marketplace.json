@@ -4,7 +4,7 @@
     "name": "tylerwarner33"
   },
   "metadata": {
-    "description": "Autodesk agent skills of Tyler Warner: APS documentation, the Inventor API, Inventor iLogic, and Inventor data management."
+    "description": "Autodesk agent skills of Tyler Warner: APS documentation, the Inventor API, Inventor iLogic, Inventor data management, and the Vault API."
   },
   "plugins": [
     {
@@ -26,6 +26,11 @@
       "name": "inventor-data",
       "source": "./plugins/inventor-data",
       "description": "Autodesk Inventor projects, library paths, Vault read-only files, saved versions, model states, and copies."
+    },
+    {
+      "name": "vault-api",
+      "source": "./plugins/vault-api",
+      "description": "Autodesk Vault API facts for code that calls the Vault web services: search, paging, versions, errors, and extensions."
     }
   ]
 }

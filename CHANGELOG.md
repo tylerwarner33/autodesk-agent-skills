@@ -2,9 +2,15 @@
 
 The changes to the autodesk-agent-skills plugins that users see.
 Each plugin has its own version, and each section is one new version of the plugin in its heading. The version is also in `plugins/<plugin>/.claude-plugin/plugin.json`. Claude updates an installed plugin when that version changes.
-The sections with no plugin name (3.0.1 and older) are for all the plugins of that time, which had one version.
+The sections with no plugin name (3.1.0 and older) are for all the plugins of that time, which had one version.
 The newest section is first. The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/): a `Breaking` entry bumps the major version, an `Added` entry the minor version, and other entries the patch version.
 See [.agents/rules/changelog.md](.agents/rules/changelog.md).
+
+## [3.1.0] - 2026-12-14
+
+### Added
+- The plugin `vault-api`, with the skill `vault-api-traps`: the facts about the Autodesk Vault API that make code give a wrong answer with no error. To get it, run `claude plugin marketplace update tylerwarner-autodesk`, then `claude plugin install vault-api@tylerwarner-autodesk`.
+- The PR validation check that an Inventor skill names no tool of one MCP server also checks the Vault skills.
 
 ## [3.0.1] - 2026-11-24
 

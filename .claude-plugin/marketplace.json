@@ -28,6 +28,12 @@
       "source": "./plugins/inventor-data",
       "description": "Autodesk Inventor projects, library paths, Vault read-only files, saved versions, model states, and copies.",
       "category": "development"
+    },
+    {
+      "name": "vault-api",
+      "source": "./plugins/vault-api",
+      "description": "Autodesk Vault API facts for code that calls the Vault web services: search, paging, versions, errors, and extensions.",
+      "category": "development"
     }
   ],
   "renames": {

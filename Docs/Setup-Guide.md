@@ -1,6 +1,6 @@
 # Setup Guide
 
-How to install, update, verify, and remove the plugins of the `tylerwarner-autodesk` marketplace: `aps-documentation`, `inventor-api`, `inventor-ilogic`, and `inventor-data`. Install only the plugins that you need.
+How to install, update, verify, and remove the plugins of the `tylerwarner-autodesk` marketplace: `aps-documentation`, `inventor-api`, `inventor-ilogic`, `inventor-data`, and `vault-api`. Install only the plugins that you need.
 The plugins work in Claude Code, in chat on claude.ai and in the Claude desktop app, in Cowork, in OpenAI Codex, and in Cursor.
 
 ## Requirements
@@ -42,7 +42,7 @@ The plugins sync to Claude Code when Claude Code is signed in to the same accoun
    claude plugin install <plugin>@tylerwarner-autodesk
    ```
 
-   Ex. `claude plugin install inventor-api@tylerwarner-autodesk`. The plugins are `aps-documentation`, `inventor-api`, `inventor-ilogic`, and `inventor-data`.
+   Ex. `claude plugin install inventor-api@tylerwarner-autodesk`. The plugins are `aps-documentation`, `inventor-api`, `inventor-ilogic`, `inventor-data`, and `vault-api`.
 
 3. Start a new Claude Code session. Type `/<plugin>:` (ex. `/inventor-api:`) and check that its skills are in the list.
 
@@ -94,7 +94,7 @@ Run each command in order.
 
 - In claude.ai or the desktop app, open **Customize > Plugins > <plugin>**. The version must be the newest version of that plugin in [CHANGELOG.md](../CHANGELOG.md).
 - In Claude Code, run `claude plugin list`. The list must show `<plugin>@tylerwarner-autodesk` with the newest version of that plugin in [CHANGELOG.md](../CHANGELOG.md).
-- Each plugin has its own version, so the versions can be different. A plugin with no section of its own in the changelog has version 3.0.1.
+- Each plugin has its own version, so the versions can be different. A plugin with no section of its own in the changelog has version 3.1.0.
 
 ## Troubleshooting
 

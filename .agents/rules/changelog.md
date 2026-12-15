@@ -28,7 +28,7 @@ A user installs the plugins one at a time, so a version says what changed in tha
 ## Format
 
 ```markdown
-## [inventor-api 3.1.0] - 2026-12-20
+## [inventor-api 3.2.0] - 2026-12-20
 
 ### Added
 - A new skill, option, or document. ([PR #16](https://github.com/tylerwarner33/autodesk-agent-skills/pull/16))
@@ -36,7 +36,7 @@ A user installs the plugins one at a time, so a version says what changed in tha
 ### Fixed
 - A defect that is corrected. ([PR #16](https://github.com/tylerwarner33/autodesk-agent-skills/pull/16))
 
-## [aps-documentation 3.0.2] - 2026-12-18
+## [aps-documentation 3.1.1] - 2026-12-18
 ```
 
 | Rule | Detail |
@@ -70,7 +70,7 @@ A new plugin starts at 1.0.0, with an `Added` entry.
 A renamed plugin continues the version of its old name, with a `Breaking` entry in a section of the new name.
 A removed plugin has a last section with a `Breaking` entry. It has no manifest, so only `CHANGELOG.md` has that version.
 
-The sections with no plugin name (3.0.1 and older) are from the time when all plugins had one version. Do not change them, and do not add one.
+The sections with no plugin name (3.1.0 and older) are from the time when all plugins had one version. Do not change them, and do not add one.
 
 ## Steps
 

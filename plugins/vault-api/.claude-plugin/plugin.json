@@ -1,0 +1,13 @@
+{
+  "name": "vault-api",
+  "version": "3.1.0",
+  "displayName": "Vault API",
+  "description": "Autodesk Vault API facts for code that calls the Vault web services: search, paging, versions, errors, and extensions.",
+  "author": {
+    "name": "tylerwarner33"
+  },
+  "homepage": "https://github.com/tylerwarner33/autodesk-agent-skills",
+  "repository": "https://github.com/tylerwarner33/autodesk-agent-skills",
+  "license": "MIT",
+  "keywords": ["autodesk", "vault", "pdm", "api", "skills"]
+}

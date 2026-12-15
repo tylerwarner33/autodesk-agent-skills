@@ -13,6 +13,8 @@
 	   helper of one Inventor MCP server (ex. 'inventor_health', 'InTransaction'). The
 	   skills must work with any server, an add-in, or a plugin, so they name only the
 	   Inventor API. The server-specific steps stay with the server.
+	3. A skill of a Vault plugin (plugins/vault-*) names no tool of one Vault MCP server
+	   (ex. 'vault_search'), for the same reason.
 
 	Writes GitHub Actions workflow commands, so errors show on the run summary and on
 	the pull request.
@@ -37,6 +39,7 @@ function Write-PipelineError { param($msg) Write-Host "::error::$msg"; $script:e
 # globals of the Autodesk Inventor MCP Server (its ScriptPrelude.csx), and the words of
 # its results.
 $toolPattern = '\binventor_[a-z_]*[a-z]\b'
+$vaultToolPattern = '\bvault_[a-z_]*[a-z]\b'
 $serverWords = @(
 	'FindOpenDocument', 'OpenOrReuseDocument', 'CloseDocumentsOpenedHere',
 	'ILogicAutomation', 'ILogicRuleNames', 'ILogicRuleText', 'SetILogicRuleText', 'RunILogicRule',
@@ -76,6 +79,11 @@ foreach ($skill in Get-ChildItem -Path (Join-Path $SourcesDirectory 'plugins/*/s
 				}
 				foreach ($match in [regex]::Matches($lines[$i], $serverPattern)) {
 					Write-PipelineError "${relative}:${n}: names '$($match.Value)', which belongs to one Inventor MCP server. Write the Inventor API calls instead."
+				}
+			}
+			if ($plugin -like 'vault-*') {
+				foreach ($match in [regex]::Matches($lines[$i], $vaultToolPattern)) {
+					Write-PipelineError "${relative}:${n}: names the MCP server tool '$($match.Value)'. Name the Vault API member instead."
 				}
 			}
 		}
