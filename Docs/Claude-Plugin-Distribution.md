@@ -18,7 +18,7 @@ One plugin folder works on all the Claude surfaces. Each surface loads the parts
 - A user who writes iLogic rules does not need the APS skills, and the reverse. Each plugin that is not installed adds no skill descriptions to the context.
 - A plugin name is the slash prefix of its skills (`/inventor-api:inventor-modeling`). A name of the form `<product>-<area>` says what the plugin is for, with no `-skills` suffix. The same plugin can later also hold a hook or an MCP server.
 - Each plugin is self-contained: a skill names only the skills of its own plugin.
-- All plugins share one version, so `CHANGELOG.md` has one version for each pull request.
+- Each plugin has its own version. A user gets an update only when a plugin that they installed changed, and a major version is a breaking change in that plugin.
 
 ## The Inventor skills and an Inventor MCP server
 
@@ -85,8 +85,8 @@ flowchart LR
 
 1. The repository root is the marketplace (`.claude-plugin/marketplace.json`, name `tylerwarner-autodesk`). Each plugin is in `plugins/<plugin>/` (`.claude-plugin/plugin.json` in that folder, `"source": "./plugins/<plugin>"` in the marketplace). The installed copy holds only the plugin folder, so Claude does not load the docs, evals, or pipelines. Claude Code also keeps a full clone of the repository in `~/.claude/plugins/marketplaces/`, and that clone has all the folders.
 2. A user adds the marketplace, then installs the plugins that they need. In claude.ai or the desktop app, a plugin is saved to the account, and it syncs to Claude Code when Claude Code is signed in to the same account. A plugin installed from the Claude Code command line stays on that machine.
-3. The version is `"version"` in `plugins/<plugin>/.claude-plugin/plugin.json`. All plugins share one version. Claude installs a new copy only when that value changes. Each pull request bumps it in every plugin and adds the same version to [CHANGELOG.md](../CHANGELOG.md).
-4. The `renames` map in `marketplace.json` keeps the history of plugin names. Version 3.0.0 renamed `autodesk-skills` to `aps-documentation`. Claude Code moves the settings of a renamed plugin, and a user of this marketplace runs `claude plugin install aps-documentation@tylerwarner-autodesk` once.
+3. The version is `"version"` in `plugins/<plugin>/.claude-plugin/plugin.json`. Each plugin has its own version. Claude installs a new copy only when that value changes. A pull request bumps it in each plugin that it changes, and adds the same version to [CHANGELOG.md](../CHANGELOG.md).
+4. The `renames` map in `marketplace.json` keeps the history of plugin names. The shared version 3.0.0 renamed `autodesk-skills` to `aps-documentation`. Claude Code moves the settings of a renamed plugin, and a user of this marketplace runs `claude plugin install aps-documentation@tylerwarner-autodesk` once.
 
 ## Install
 
@@ -122,7 +122,7 @@ A private repo needs a git credential that can read it. Claude Code runs `git` w
 
 ## Update
 
-A merged change reaches a user only when `version` changed.
+A merged change to a plugin reaches a user only when the `version` of that plugin changed.
 In claude.ai or the desktop app, select **Check for updates** on the marketplace.
 In Claude Code, these commands update by hand:
 

@@ -1,10 +1,35 @@
 # Changelog
 
-The changes to the autodesk-agent-skills plugins and tooling that users see.
-Each pull request adds one section with a new version of every plugin, so many versions can have the same date.
-All plugins share one version, which is also in `plugins/<plugin>/.claude-plugin/plugin.json`. Claude updates an installed plugin when that version changes.
-The newest version is first. The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/): a `Breaking` entry bumps the major version, an `Added` entry the minor version, and other entries the patch version.
+The changes to the autodesk-agent-skills plugins that users see.
+Each plugin has its own version, and each section is one new version of the plugin in its heading. The version is also in `plugins/<plugin>/.claude-plugin/plugin.json`. Claude updates an installed plugin when that version changes.
+The sections with no plugin name (3.1.0 and older) are for all the plugins of that time, which had one version. Each plugin then started again at 1.0.0, so 1.0.0 is newer than 3.1.0.
+The newest section is first. The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/): a `Breaking` entry bumps the major version, an `Added` entry the minor version, and other entries the patch version.
 See [.agents/rules/changelog.md](.agents/rules/changelog.md).
+
+## [aps-documentation 1.0.0] - 2026-12-15
+
+### Changed
+- `aps-documentation` now has its own version, which starts at 1.0.0. The skills are the same as in 3.1.0. ([PR #15](https://github.com/tylerwarner33/autodesk-agent-skills/pull/15))
+
+## [inventor-api 1.0.0] - 2026-12-15
+
+### Changed
+- `inventor-api` now has its own version, which starts at 1.0.0. The skills are the same as in 3.1.0. ([PR #15](https://github.com/tylerwarner33/autodesk-agent-skills/pull/15))
+
+## [inventor-ilogic 1.0.0] - 2026-12-15
+
+### Changed
+- `inventor-ilogic` now has its own version, which starts at 1.0.0. The skills are the same as in 3.1.0. ([PR #15](https://github.com/tylerwarner33/autodesk-agent-skills/pull/15))
+
+## [inventor-data 1.0.0] - 2026-12-15
+
+### Changed
+- `inventor-data` now has its own version, which starts at 1.0.0. The skills are the same as in 3.1.0. ([PR #15](https://github.com/tylerwarner33/autodesk-agent-skills/pull/15))
+
+## [vault-api 1.0.0] - 2026-12-15
+
+### Changed
+- `vault-api` now has its own version, which starts at 1.0.0. The skills are the same as in 3.1.0. ([PR #15](https://github.com/tylerwarner33/autodesk-agent-skills/pull/15))
 
 ## [3.1.0] - 2026-12-14
 

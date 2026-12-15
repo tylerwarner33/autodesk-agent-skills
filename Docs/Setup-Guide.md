@@ -92,8 +92,9 @@ Run each command in order.
 
 ## Verify
 
-- In claude.ai or the desktop app, open **Customize > Plugins > <plugin>**. The version must be the newest version in [CHANGELOG.md](../CHANGELOG.md).
-- In Claude Code, run `claude plugin list`. The list must show `<plugin>@tylerwarner-autodesk` with the newest version in [CHANGELOG.md](../CHANGELOG.md).
+- In claude.ai or the desktop app, open **Customize > Plugins > <plugin>**. The version must be the newest version of that plugin in [CHANGELOG.md](../CHANGELOG.md).
+- In Claude Code, run `claude plugin list`. The list must show `<plugin>@tylerwarner-autodesk` with the newest version of that plugin in [CHANGELOG.md](../CHANGELOG.md).
+- Each plugin has its own version, so the versions can be different. They started again at 1.0.0 after the shared version 3.1.0, so 1.0.0 is newer than 3.1.0.
 
 ## Troubleshooting
 
@@ -105,7 +106,7 @@ Run each command in order.
 | `aps-docs` says `Cannot reach` in chat or Cowork | Network egress does not allow the Autodesk doc domains. Add them (see step 4 of the install), then start a new chat. |
 | `aps-docs` fails with "command not found" in Claude Code | Install Python 3.9 or later, and add it to the PATH. |
 | `aps-docs` asks for permission on each command in Claude Code | The `allowed-tools` pattern did not match the command. Approve it once for the session, or add `Bash(python *aps_docs.py*)` to your allow rules. |
-| An update does not arrive | `version` in `plugin.json` did not change. Compare it with the newest version in `CHANGELOG.md`. |
+| An update does not arrive | The plugin did not change, or `version` in its `plugin.json` did not change. Compare it with the newest version of that plugin in `CHANGELOG.md`. |
 | `Plugin "autodesk-skills" not cached` | The plugin `autodesk-skills` is now `aps-documentation` (version 3.0.0). Run `claude plugin marketplace update tylerwarner-autodesk`, then `claude plugin install aps-documentation@tylerwarner-autodesk` once. |
 
 ## Uninstall

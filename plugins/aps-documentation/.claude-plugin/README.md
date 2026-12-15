@@ -5,7 +5,7 @@ The manifest gives the plugin its name and its version.
 Put only `plugin.json` in this folder. Claude does not load a component that is saved here.
 Components, such as `skills/`, go in the plugin root, next to this folder.
 
-Each pull request changes `version` in `plugin.json`, because Claude updates an installed plugin only when that value changes.
+A pull request that changes this plugin also changes `version` in `plugin.json`, because Claude updates an installed plugin only when that value changes.
 Before you edit `plugin.json`, read `.agents/rules/plugin-manifests.md` and `.agents/rules/changelog.md`.
 
 ## Claude documentation

@@ -9,7 +9,7 @@
 	Runs 'claude plugin validate' on the repository root (the marketplace) and on
 	each folder under plugins/. Every error and every warning in the manifests fails
 	(ex. a missing 'version': Test-Changelog.ps1 checks that it is the newest
-	CHANGELOG.md version). The plugin directory findings (ex. ICON_MISSING) are for
+	version of the plugin in CHANGELOG.md). The plugin directory findings (ex. ICON_MISSING) are for
 	a listing in the plugin directory, so they do not fail.
 
 	Writes GitHub Actions workflow commands, so errors show on the run summary and
